@@ -9,6 +9,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using CryptoApp.Helpers;
 using System.Windows.Shapes;
+using CryptoApp.Services;
 
 namespace CryptoApp
 {
@@ -19,12 +20,15 @@ namespace CryptoApp
     {
         public MainWindow()
         {
+
             InitializeComponent();
 
-            var nav = new NavigationService(MainFrame);
+            var httpService = new HttpService();
+            var cryptoService = new CoinGeckoService(httpService);
 
-            MainFrame.Navigate(new TopCoinsPage(nav));
+            App.Navigation = new NavigationService(MainFrame);
 
+            MainFrame.Navigate(new TopCoinsPage(cryptoService, App.Navigation));
         }
     }
 }

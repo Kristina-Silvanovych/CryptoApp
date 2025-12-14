@@ -1,35 +1,16 @@
-﻿<Page x:Class="CryptoApp.Views.TopCoinsPage"
-      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      Title="Top Coins">
+﻿<Button Content="{DynamicResource SearchButton}"
+        Command="{Binding OpenSearchCommand}"
+        Background="{DynamicResource PrimaryBrush}"
+        Foreground="White"
+        Margin="0 0 10 0"/>
 
-    <Grid Margin="10">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+<Button Content="{DynamicResource ConverterButton}"
+        Command="{Binding OpenConverterCommand}"
+        Background="{DynamicResource PrimaryBrush}"
+        Foreground="White"
+        Margin="0 0 10 0"/>
 
-        <StackPanel Orientation="Horizontal" Margin="0 0 0 10">
-            <Button Content="Search" Command="{Binding OpenSearchCommand}" Margin="0 0 5 0"/>
-            <Button Content="Converter" Command="{Binding OpenConverterCommand}" Margin="0 0 5 0"/>
-            <Button Content="Settings" Command="{Binding OpenSettingsCommand}" Margin="0 0 5 0"/>
-        </StackPanel>
-
-        <ListView Grid.Row="1" ItemsSource="{Binding Coins}" SelectedItem="{Binding SelectedCoin}">
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <StackPanel Orientation="Horizontal" Margin="5">
-                        <Image Source="{Binding Image}" Width="32" Height="32" Margin="5"/>
-                        <TextBlock Text="{Binding Name}" FontWeight="Bold" Margin="5"/>
-                        <TextBlock Text="{Binding Symbol}" Margin="5"/>
-                        <TextBlock Text="{Binding CurrentPrice, StringFormat=C}" Margin="5"/>
-                        <TextBlock Text="{Binding PriceChangePercentage24h, StringFormat={}{0:F2}%}" Margin="5"/>
-                        <Button Content="Details"
-                                Command="{Binding DataContext.OpenCoinCommand, RelativeSource={RelativeSource AncestorType=Page}}"
-                                CommandParameter="{Binding Id}" Margin="10 0 0 0"/>
-                    </StackPanel>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
-    </Grid>
-</Page>
+<Button Content="{DynamicResource SettingsButton}"
+        Command="{Binding OpenSettingsCommand}"
+        Background="{DynamicResource PrimaryBrush}"
+        Foreground="White"/>

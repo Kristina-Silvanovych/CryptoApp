@@ -1,18 +1,27 @@
-﻿using CryptoApp.Helpers;
+﻿using CommunityToolkit.Mvvm.Input;
+using CryptoApp.Helpers.Interfaces;
 using CryptoApp.Models;
 using CryptoApp.Services.Interfaces;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CryptoApp.ViewModels
 {
     public class SearchViewModel : BaseViewModel
     {
         private readonly ICryptoService _cryptoService;
+        private readonly INavigationService _navigationService;
+
+        public IRelayCommand GoBackCommand { get; }
+        public AsyncRelayCommand SearchCommand { get; }
+
+        public SearchViewModel(ICryptoService cryptoService, INavigationService navigationService)
+        {
+            _cryptoService = cryptoService;
+            _navigationService = navigationService;
+
+            GoBackCommand = new RelayCommand(() => _navigationService.GoBack());
+            SearchCommand = new AsyncRelayCommand(SearchAsync);
+        }
 
         private string _query;
         public string Query
@@ -25,15 +34,7 @@ namespace CryptoApp.ViewModels
             }
         }
 
-        public ObservableCollection<SearchCoin> SearchResults { get; set; } = new ObservableCollection<SearchCoin>();
-
-        public AsyncRelayCommand SearchCommand { get; }
-
-        public SearchViewModel(ICryptoService cryptoService)
-        {
-            _cryptoService = cryptoService;
-            SearchCommand = new AsyncRelayCommand(SearchAsync);
-        }
+        public ObservableCollection<SearchCoin> SearchResults { get; set; } = new();
 
         private async Task SearchAsync()
         {
@@ -44,6 +45,7 @@ namespace CryptoApp.ViewModels
             }
 
             var result = await _cryptoService.SearchCoinsAsync(Query);
+
             SearchResults.Clear();
             foreach (var coin in result)
                 SearchResults.Add(coin);

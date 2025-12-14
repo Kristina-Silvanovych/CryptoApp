@@ -9,24 +9,26 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using CryptoApp.Helpers.Interfaces;
 
 namespace CryptoApp.ViewModels
 {
     public class CoinDetailsViewModel : BaseViewModel
     {
         private readonly ICryptoService _cryptoService;
+        private readonly INavigationService _navigationService;
+        private readonly string _coinId;
+        public RelayCommand GoBackCommand { get; }
 
-        public CoinDetailsViewModel(ICryptoService cryptoService)
+        public CoinDetailsViewModel(ICryptoService cryptoService, INavigationService navigationService, string coinId)
         {
             _cryptoService = cryptoService;
-            LoadCoinCommand = new AsyncRelayCommand(LoadCoinAsync);
-        }
-
-        private string _coinId;
-
-        public void Initialize(string coinId)
-        {
+            _navigationService = navigationService;
             _coinId = coinId;
+
+            GoBackCommand = new RelayCommand(() => _navigationService.GoBack());
+
+            LoadCoinCommand = new AsyncRelayCommand(LoadCoinAsync);
             LoadCoinCommand.Execute(null);
         }
 

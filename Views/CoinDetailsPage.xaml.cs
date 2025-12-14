@@ -1,4 +1,5 @@
-﻿using CryptoApp.Services;
+﻿using CryptoApp.Helpers.Interfaces;
+using CryptoApp.Services;
 using CryptoApp.Services.Interfaces;
 using CryptoApp.ViewModels;
 using System;
@@ -23,17 +24,10 @@ namespace CryptoApp.Views
     /// </summary>
     public partial class CoinDetailsPage : Page
     {
-        public CoinDetailsPage(string coinId)
+        public CoinDetailsPage(string coinId, ICryptoService cryptoService, INavigationService navigationService)
         {
             InitializeComponent();
-
-            var httpService = new HttpService();
-            var cryptoService = new CoinGeckoService(httpService);
-
-            var vm = new CoinDetailsViewModel(cryptoService);
-            DataContext = vm;
-
-            vm.Initialize(coinId);
+            DataContext = new CoinDetailsViewModel(cryptoService, navigationService, coinId);
         }
     }
 }

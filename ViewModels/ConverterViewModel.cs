@@ -1,16 +1,25 @@
-﻿using CryptoApp.Helpers;
+﻿using CommunityToolkit.Mvvm.Input;
+using CryptoApp.Helpers.Interfaces;
 using CryptoApp.Services.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CryptoApp.ViewModels
 {
     public class ConverterViewModel : BaseViewModel
     {
         private readonly ICryptoService _cryptoService;
+        private readonly INavigationService _navigationService;
+
+        public IRelayCommand GoBackCommand { get; }
+        public AsyncRelayCommand ConvertCommand { get; }
+
+        public ConverterViewModel(ICryptoService cryptoService, INavigationService navigationService)
+        {
+            _cryptoService = cryptoService;
+            _navigationService = navigationService;
+
+            GoBackCommand = new RelayCommand(() => _navigationService.GoBack());
+            ConvertCommand = new AsyncRelayCommand(ConvertAsync);
+        }
 
         private string _fromCoinId;
         public string FromCoinId
@@ -40,17 +49,10 @@ namespace CryptoApp.ViewModels
             set => Set(ref _amountTo, value);
         }
 
-        public AsyncRelayCommand ConvertCommand { get; }
-
-        public ConverterViewModel(ICryptoService cryptoService)
-        {
-            _cryptoService = cryptoService;
-            ConvertCommand = new AsyncRelayCommand(ConvertAsync);
-        }
-
         private async Task ConvertAsync()
         {
-            if (string.IsNullOrEmpty(FromCoinId) || string.IsNullOrEmpty(ToCurrency)) return;
+            if (string.IsNullOrEmpty(FromCoinId) || string.IsNullOrEmpty(ToCurrency))
+                return;
 
             AmountTo = await _cryptoService.ConvertAsync(FromCoinId, ToCurrency, AmountFrom, "usd");
         }

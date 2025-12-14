@@ -1,4 +1,5 @@
-﻿using System.Configuration;
+﻿using CryptoApp.Helpers.Interfaces;
+using System.Configuration;
 using System.Data;
 using System.Windows;
 
@@ -9,6 +10,7 @@ namespace CryptoApp
     /// </summary>
     public partial class App : Application
     {
+        public static INavigationService Navigation { get; set; }
     }
 
 }

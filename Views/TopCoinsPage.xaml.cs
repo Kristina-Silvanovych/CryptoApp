@@ -15,6 +15,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using CryptoApp.Helpers;
 using CryptoApp.Helpers.Interfaces;
+using CryptoApp.Services.Interfaces;
 
 namespace CryptoApp.Views
 {
@@ -23,12 +24,9 @@ namespace CryptoApp.Views
     /// </summary>
     public partial class TopCoinsPage : Page
     {
-        public TopCoinsPage(INavigationService navigationService)
+        public TopCoinsPage(ICryptoService cryptoService, INavigationService navigationService)
         {
             InitializeComponent();
-
-            var httpService = new HttpService();
-            var cryptoService = new CoinGeckoService(httpService);
 
             DataContext = new TopCoinsViewModel(cryptoService, navigationService);
         }

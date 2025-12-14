@@ -17,10 +17,9 @@ namespace CryptoApp.Helpers
             _frame = frame;
         }
 
-
-        public void Navigate(Type pageType, object parameter = null)
+        public void Navigate(Page page)
         {
-            _frame.Navigate(Activator.CreateInstance(pageType), parameter);
+            _frame.Navigate(page);
         }
 
         public void GoBack()

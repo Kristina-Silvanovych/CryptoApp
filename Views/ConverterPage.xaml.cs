@@ -1,4 +1,5 @@
-﻿using CryptoApp.Services.Interfaces;
+﻿using CryptoApp.Helpers.Interfaces;
+using CryptoApp.Services.Interfaces;
 using CryptoApp.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -22,10 +23,10 @@ namespace CryptoApp.Views
     /// </summary>
     public partial class ConverterPage : Page
     {
-        public ConverterPage(ICryptoService cryptoService)
+        public ConverterPage(ICryptoService cryptoService, INavigationService navigationService)
         {
             InitializeComponent();
-            DataContext = new ConverterViewModel(cryptoService);
+            DataContext = new ConverterViewModel(cryptoService, navigationService);
         }
     }
 }

@@ -26,7 +26,7 @@ namespace CryptoApp.Views
         public SearchPage(ICryptoService cryptoService, INavigationService navigationService)
         {
             InitializeComponent();
-            DataContext = new SearchViewModel(cryptoService);
+            DataContext = new SearchViewModel(cryptoService, navigationService);
         }
     }
 }

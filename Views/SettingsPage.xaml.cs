@@ -1,4 +1,6 @@
-﻿using CryptoApp.ViewModels;
+﻿using CryptoApp.Helpers.Interfaces;
+using CryptoApp.Services.Interfaces;
+using CryptoApp.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,10 +23,10 @@ namespace CryptoApp.Views
     /// </summary>
     public partial class SettingsPage : Page
     {
-        public SettingsPage()
+        public SettingsPage(ICryptoService cryptoService, INavigationService navigationService)
         {
             InitializeComponent();
-            DataContext = new SettingsViewModel();
+            DataContext = new SettingsViewModel(cryptoService, navigationService);
         }
     }
 }

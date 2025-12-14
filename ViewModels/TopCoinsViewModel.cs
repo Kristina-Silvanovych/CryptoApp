@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using CryptoApp.Helpers.Interfaces;
 using CryptoApp.Models;
+using CryptoApp.Services;
 using CryptoApp.Services.Interfaces;
 using CryptoApp.Views;
 using System;
@@ -19,6 +20,11 @@ namespace CryptoApp.ViewModels
         private readonly ICryptoService _cryptoService;
         private readonly INavigationService _navigationService;
 
+        public ICommand OpenCoinCommand { get; }
+        public ICommand OpenSearchCommand { get; }
+        public ICommand OpenConverterCommand { get; }
+        public ICommand OpenSettingsCommand { get; }
+
         public ObservableCollection<Coin> Coins { get; set; } = new ObservableCollection<Coin>();
 
         private bool _isLoading;
@@ -35,8 +41,14 @@ namespace CryptoApp.ViewModels
             _cryptoService = cryptoService;
             _navigationService = navigationService;
 
-            //LoadCoinsCommand = new AsyncRelayCommand(LoadCoinsAsync);
+            LoadCoinsCommand = new AsyncRelayCommand(LoadCoinsAsync);
             OpenCoinCommand = new RelayCommand<string>(OpenCoin);
+
+            OpenSearchCommand = new RelayCommand(OpenSearch);
+            OpenConverterCommand = new RelayCommand(OpenConverter);
+            OpenSettingsCommand = new RelayCommand(OpenSettings);
+
+            LoadCoinsCommand.Execute(null);
         }
 
         private async Task LoadCoinsAsync()
@@ -49,13 +61,28 @@ namespace CryptoApp.ViewModels
             IsLoading = false;
         }
 
-        public ICommand OpenCoinCommand { get; }
 
         private void OpenCoin(string coinId)
         {
-            _navigationService.Navigate(typeof(CoinDetailsPage), coinId);
+            _navigationService.Navigate(
+                new CoinDetailsPage(coinId, _cryptoService, _navigationService)
+            );
         }
 
+        private void OpenSearch()
+        {
+            _navigationService.Navigate(new SearchPage(_cryptoService, _navigationService));
+        }
+
+        private void OpenConverter()
+        {
+            _navigationService.Navigate(new ConverterPage(_cryptoService, _navigationService));
+        }
+
+        private void OpenSettings()
+        {
+            _navigationService.Navigate(new SettingsPage(_cryptoService, _navigationService));
+        }
     }
 }
 
